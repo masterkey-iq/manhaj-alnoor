@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f7f8f2">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://www.google.com https://www.recaptcha.net; frame-src 'self' https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://www.gstatic.com https://www.google.com https://www.recaptcha.net; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="مكتبة منهج النور، مسائل ونصوص من مؤلفات السيد الشهيد محمد الصدر.">
+  <title>منهج النور</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="ai-explain.css">
+  <link rel="stylesheet" href="noor-assistant/assistant.css">
+  <script defer src="mobile-ui.js"></script>
+  <script defer src="library-data.js"></script>
+  <script defer src="ai-config.js"></script>
+  <script defer src="noor-assistant/sources.js"></script>
+  <script defer src="noor-assistant/ai-service.js"></script>
+  <script defer src="noor-assistant/intent.js"></script>
+  <script defer src="noor-assistant/copy-utils.js"></script>
+  <script defer src="noor-assistant/assistant.js"></script>
+  <script defer src="ai-explain.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M12 6.2C9.4 4.6 6.5 4.2 3 5v13.4c3.5-.8 6.4-.4 9 1.2 2.6-1.6 5.5-2 9-1.2V5c-3.5-.8-6.4-.4-9 1.2Zm0 0v13.4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M6.5 4h11a1 1 0 0 1 1 1v15l-6.5-4-6.5 4V5a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10.5 2.7 13 8.6l5.8 2.4-5.8 2.5-2.5 5.8L8 13.5 2.2 11 8 8.6Zm8.7 10.9 1.1 2.8 2.6 1.1-2.6 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1Z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.8 15.1A8.4 8.4 0 0 1 8.9 4.2 8.6 8.6 0 1 0 19.8 15.1Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2m0 15v2M2.5 12h2m15 0h2m-16.2-6.7 1.4 1.4m10.6 10.6 1.4 1.4m0-13.4-1.4 1.4M6.7 17.3l-1.4 1.4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="i-toc" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-.7 13H6.7L6 7m4 3v6m4-6v6"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+  </svg>
+
+  <div id="app">
+    <header class="app-bar">
+      <div class="bar-inner">
+        <button class="icon-button" id="backBtn" type="button" aria-label="رجوع" hidden><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <div class="app-mark" id="appMark" aria-hidden="true"><svg class="icon"><use href="#i-library"/></svg></div>
+        <div class="bar-title" id="barTitle">
+          <span id="barSubtitle">المكتبة الفقهية</span>
+          <h1 id="barHeading" tabindex="-1">منهج النور</h1>
+        </div>
+        <div class="bar-actions">
+          <button class="icon-button" id="tocBtn" type="button" aria-label="فهرس الكتاب" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true"><use href="#i-toc"/></svg></button>
+          <button class="icon-button" id="readerSearchBtn" type="button" aria-label="البحث في الكتاب" hidden><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+          <button class="icon-button" id="readingBtn" type="button" aria-label="إعدادات القراءة" aria-haspopup="dialog" hidden><span class="type-icon" aria-hidden="true">أ<span>±</span></span></button>
+          <button class="icon-button" id="themeBtn" type="button" aria-label="الوضع الداكن"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+          <button class="icon-button" id="aboutBtn" type="button" aria-label="حول التطبيق" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-content" id="mainContent">
+      <section class="screen" id="libraryView" aria-label="المكتبة">
+        <div class="library-hero">
+          <svg class="hero-ornament" viewBox="0 0 176 232" fill="none" aria-hidden="true">
+            <path d="M88 12c14 22 67 38 67 92v104H21V104c0-54 53-70 67-92Z"/>
+            <path d="M88 25c17 19 56 35 56 79v92H32v-92c0-44 39-60 56-79Z"/>
+            <path d="M88 39c15 16 45 33 45 66v80H43v-80c0-33 30-50 45-66Z"/>
+            <path d="M88 54c12 14 34 27 34 52v68H54v-68c0-25 22-38 34-52Z"/>
+            <path d="m88 88 29 29-29 29-29-29Zm0 7 22 22-22 22-22-22Zm0-91v13M12 117H2m172 0h-10M88 209v20"/>
+            <path d="m31 58 7 7-7 7-7-7Zm114 0 7 7-7 7-7-7ZM20 164l7 7-7 7-7-7Zm136 0 7 7-7 7-7-7Z"/>
+          </svg>
+          <div class="hero-copy">
+            <div class="hero-kicker"><span></span> من تراث الشهيد الصدر</div>
+            <h2>مسائل وفتاوى</h2>
+            <p>طبقًا لفتاوى آية الله العظمى<br>الشهيد السيد محمد الصدر</p>
+          </div>
+          <div class="hero-portrait"><img src="icon-192.png" width="192" height="192" alt=""></div>
+        </div>
+        <button class="home-search" type="button" id="homeSearchCard">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <span>ابحث في الكتب والمسائل</span>
+          <svg class="icon trailing" aria-hidden="true"><use href="#i-next"/></svg>
+        </button>
+        <div class="section-title">
+          <div><p class="eyebrow">تصفّح المكتبة</p><h2>الكتب والمؤلفات</h2></div>
+          <span class="meta-chip" id="bookCount" hidden></span>
+        </div>
+        <div id="catalogStatus" aria-live="polite"></div>
+        <button class="collection-card" type="button" id="allBooks" hidden>
+          <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span>
+          <span class="collection-label"><strong>جميع الكتب</strong><small>تصفّح مسائل المكتبة ونصوصها</small></span>
+          <svg class="icon trailing" aria-hidden="true"><use href="#i-next"/></svg>
+        </button>
+        <div class="books-grid" id="booksGrid"></div>
+      </section>
+
+      <section class="screen" id="readerView" aria-label="القراءة" hidden>
+        <div class="reader-summary" id="readerSummary">
+          <div class="reader-cover" id="readerCover" aria-hidden="true"></div>
+          <div class="reader-summary-text"><p class="eyebrow" id="readerKicker">قراءة في المكتبة</p><h2 id="readerTitle"></h2><p id="readerMeta"></p></div>
+        </div>
+        <button class="button secondary full-book" id="fullBookBtn" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-library"/></svg> الكتاب كاملًا</button>
+        <button class="button secondary full-book" id="readerPrev" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg> عرض ما قبل هذا الموضع</button>
+        <div id="readerItems" class="entries"></div>
+        <div class="pagination" id="readerPages" hidden>
+          <p id="readerCounter" role="status"></p>
+          <button class="button secondary" id="readerMore" type="button"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg> تحميل المزيد</button>
+        </div>
+      </section>
+
+      <section class="screen" id="searchView" aria-label="البحث في المكتبة" hidden>
+        <div class="search-panel">
+          <div class="segmented" role="group" aria-label="طريقة البحث">
+            <button type="button" data-mode="text" aria-pressed="true">بحث بالنص</button>
+            <button type="button" data-mode="number" aria-pressed="false">رقم المسألة</button>
+          </div>
+          <form id="searchForm" role="search">
+            <div class="search-input-wrap">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+              <input type="search" id="query" maxlength="160" enterkeyhint="search" autocomplete="off" aria-label="ابحث في المسائل والنصوص" placeholder="ابحث في المسائل والنصوص">
+              <button class="icon-button" id="clearQuery" type="button" aria-label="مسح البحث" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+            </div>
+            <div class="scope-field">
+              <span id="searchScopeLabel">نطاق البحث</span>
+              <button class="scope-trigger" id="searchScope" type="button" aria-labelledby="searchScopeLabel searchScopeValue" aria-haspopup="dialog" aria-expanded="false" aria-controls="scopeDialog">
+                <span id="searchScopeValue">جميع الكتب</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+        <div id="searchIntro" class="search-intro">
+          <div class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></div>
+          <h2>ابحث في المكتبة</h2>
+          <p id="searchHint">يشمل البحث الأسئلة والأجوبة والنصوص والهوامش.</p>
+          <div class="topic-chips" id="searchTopics" aria-label="موضوعات للبحث">
+            <button class="button secondary" type="button">الصلاة</button>
+            <button class="button secondary" type="button">الصوم</button>
+            <button class="button secondary" type="button">الطهارة</button>
+          </div>
+        </div>
+        <p class="result-meta" id="searchMeta" role="status"></p>
+        <div id="searchItems" class="entries"></div>
+        <div class="pagination" id="searchPages" hidden><button class="button secondary" id="searchMore" type="button"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg> نتائج إضافية</button></div>
+      </section>
+
+      <section class="screen" id="savedView" aria-label="المحفوظات" hidden>
+        <div class="saved-summary"><div><p class="eyebrow">مكتبتك الشخصية</p><h2 id="savedTitle">المسائل المحفوظة</h2></div>
+          <button class="button danger-text" id="clearSaved" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> تفريغ</button>
+        </div>
+        <div id="savedItems" class="entries"></div>
+        <div class="pagination" id="savedPages" hidden><button class="button secondary" id="savedMore" type="button"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg> تحميل المزيد</button></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="التنقل الرئيسي">
+      <div class="nav-inner">
+        <button class="nav-item" type="button" data-view="library" aria-current="page"><span class="nav-indicator"><svg class="icon" aria-hidden="true"><use href="#i-library"/></svg></span><span>المكتبة</span></button>
+        <button class="nav-item" type="button" data-view="search"><span class="nav-indicator"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span><span>البحث</span></button>
+        <button class="nav-item" type="button" data-view="saved"><span class="nav-indicator"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span class="nav-count" id="savedCount" aria-hidden="true" hidden></span></span><span>المحفوظات</span></button>
+        <button class="nav-item" type="button" id="homeAssistantCard" aria-label="المساعد الذكي" aria-haspopup="dialog"><span class="nav-indicator"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span><span>المساعد</span></button>
+      </div>
+    </nav>
+
+    <button class="icon-button to-top" id="toTop" type="button" aria-label="العودة إلى الأعلى" hidden><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+    <div class="selection-tools" id="selectionTools" role="toolbar" aria-label="أدوات النص المحدد" hidden>
+      <button class="button" type="button" id="copySelection"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> نسخ</button>
+      <button class="button" type="button" id="searchSelection"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> بحث</button>
+    </div>
+  </div>
+
+  <dialog class="sheet scope-sheet" id="scopeDialog" aria-labelledby="scopeTitle">
+    <div class="sheet-header">
+      <div class="sheet-title"><p class="eyebrow">البحث في المكتبة</p><h2 id="scopeTitle">نطاق البحث</h2></div>
+      <button class="icon-button" type="button" aria-label="إغلاق نطاق البحث" data-close-dialog autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="sheet-filter">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="scopeFilter" type="search" aria-label="تصفية أسماء الكتب" placeholder="ابحث عن كتاب" autocomplete="off" maxlength="120">
+    </div>
+    <div class="sheet-scroll scope-list" id="scopeList" role="group" aria-label="الكتب المتاحة للبحث"></div>
+  </dialog>
+
+  <dialog class="sheet" id="tocDialog" aria-labelledby="tocTitle">
+    <div class="sheet-header">
+      <button class="icon-button" type="button" id="tocBack" aria-label="رجوع إلى فهرس الكتب" hidden><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <div class="sheet-title"><p class="eyebrow">التنقل في المحتوى</p><h2 id="tocTitle">الفهرس</h2></div>
+      <button class="icon-button" type="button" aria-label="إغلاق الفهرس" data-close-dialog autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="sheet-filter"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="tocFilter" type="search" aria-label="تصفية الفهرس" placeholder="ابحث في الفهرس" autocomplete="off"></div>
+    <div class="sheet-scroll toc-list" id="tocList"></div>
+  </dialog>
+
+  <dialog class="sheet" id="readingDialog" aria-labelledby="readingTitle">
+    <div class="sheet-header">
+      <div class="sheet-title"><p class="eyebrow">خصص عرض النص</p><h2 id="readingTitle">إعدادات القراءة</h2></div>
+      <button class="icon-button" type="button" aria-label="إغلاق إعدادات القراءة" data-close-dialog autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="sheet-scroll settings-scroll">
+      <div class="setting-row">
+        <strong>حجم النص</strong>
+        <div class="stepper">
+          <button class="icon-button" id="zoomOut" type="button" aria-label="تصغير النص"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+          <output id="zoomValue" aria-live="polite"></output>
+          <button class="icon-button" id="zoomIn" type="button" aria-label="تكبير النص"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+      <div class="setting-block">
+        <strong id="fontLabel">خط القراءة</strong>
+        <div class="segmented" id="fontOptions" role="group" aria-labelledby="fontLabel">
+          <button type="button" data-font="naskh" aria-pressed="true">النسخ</button>
+          <button type="button" data-font="lotus" aria-pressed="false">لوتس</button>
+          <button type="button" data-font="system" aria-pressed="false">النظام</button>
+        </div>
+      </div>
+      <p class="reading-preview reading-text">مثال على عرض النص في صفحة القراءة.</p>
+      <button class="button secondary" id="readingThemeBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><span>الوضع الداكن</span></button>
+    </div>
+  </dialog>
+
+  <dialog class="sheet about-sheet" id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="sheet-header">
+      <div class="sheet-title"><p class="eyebrow">منهج النور</p><h2 id="aboutTitle">حول التطبيق</h2></div>
+      <button class="icon-button" type="button" aria-label="إغلاق حول التطبيق" data-close-dialog autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="sheet-scroll about-body">
+      <div class="about-content">
+        <section>
+          <h2>منهج النور</h2>
+          <p>«منهج النور» تطبيق إلكتروني مستقل، يهدف إلى جمع وتنظيم وإتاحة التراث الفقهي والعلمي والفكري لسماحة آية الله العظمى، ولي أمر المسلمين، الشهيد السعيد السيد محمد محمد صادق الصدر (قدّس الله سرّه الشريف)، وتيسير الوصول إلى مؤلفاته والاستفادة من علومه وآثاره.</p>
+          <p>يضم التطبيق مجموعة من مؤلفاته ومصنفاته، وفي مقدمتها «منهج الصالحين»، و«الرسالة الاستفتائية»، و«مسائل وردود»، وغيرها من الكتب والرسائل الفقهية والعلمية. ويوفر أدوات إلكترونية للمطالعة والبحث والفهرسة وحفظ المسائل، فضلاً عن أدوات مساندة تهدف إلى تسهيل الوصول إلى المحتوى وفهمه.</p>
+        </section>
+        <section>
+          <h3>استقلالية المشروع</h3>
+          <p>هذا التطبيق جهد شخصي مستقل، أُنشئ ويُدار بمبادرة فردية، ولا يتبع أي جهة رسمية أو مؤسسة دينية أو علمية، ولا يمثّل مكتباً أو مؤسسة أو جهة بعينها، كما لا يُعدّ ناطقاً باسم أي جهة أو معبّراً عن مواقفها وتوجهاتها. ولا يُفهم من نشر المؤلفات أو إتاحتها فيه وجود تفويض أو اعتماد أو تمثيل رسمي من أي طرف.</p>
+        </section>
+        <section>
+          <h3>طبيعة النصوص والمصادر</h3>
+          <p>إن النصوص المتاحة في التطبيق جُمعت إلكترونياً واستُخرجت من الكتب والمصادر الورقية، ثم عولجت ونُظّمت لتكون قابلة للقراءة والبحث والتصفح.</p>
+          <p>ونظراً إلى طبيعة عملية التحويل والمعالجة الإلكترونية، فإن احتمال وجود أخطاء في النصوص يظل قائماً، ومنها السقط أو الزيادة أو التصحيف أو تحريف بعض الحروف والكلمات أو الأرقام والعناوين. وقد بُذل الجهد في تنظيم المحتوى ومراجعته، دون ادعاء خلوّه التام من الأخطاء أو مطابقته الكاملة للطبعات الورقية.</p>
+          <p>وعليه، فإن النسخ الورقية الأصلية هي المرجع المعتمد، ولا غنى عن الرجوع إليها ومقابلة النصوص بها، ولا سيما عند الاستناد إلى المسائل الفقهية أو نقل النصوص أو ترتيب الآثار الشرعية عليها.</p>
+        </section>
+        <section>
+          <h3>الأدوات الذكية والتنويه الشرعي</h3>
+          <p>يحتوي التطبيق على أدوات تقنية مساندة، من بينها المساعد الذكي وأدوات شرح المسائل، وهي وسائل للاستعانة بها في البحث وتيسير فهم المحتوى، ولا تُعدّ مصدراً مستقلاً للأحكام الشرعية أو بديلاً عن النصوص الأصلية أو أهل الاختصاص. وتبقى مخرجاتها عرضة للخطأ والنقص، ويجب التحقق منها وعدم اعتمادها دون مراجعة مصادرها.</p>
+        </section>
+        <section>
+          <h3>رسالة المشروع</h3>
+          <p>إن الغاية من هذا العمل هي خدمة التراث العلمي للسيد الشهيد (قدّس الله سرّه الشريف)، والإسهام في حفظ مؤلفاته وإتاحتها وتيسير الانتفاع بها عبر الوسائل الإلكترونية الحديثة، بعيداً عن أي صفة أو ادعاء رسمي.</p>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet confirm-sheet" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmDescription">
+    <div class="sheet-header"><div class="sheet-title"><h2 id="confirmTitle">تفريغ المحفوظات؟</h2></div></div>
+    <p id="confirmDescription">ستُزال جميع المسائل من قائمة المحفوظات على هذا الجهاز.</p>
+    <div class="dialog-actions">
+      <button class="button secondary" type="button" data-close-dialog autofocus>إلغاء</button>
+      <button class="button danger" type="button" id="confirmClear">تفريغ المحفوظات</button>
+    </div>
+  </dialog>
+
+  <div class="snackbar" id="snackbar" hidden>
+    <span id="snackbarText" role="status"></span>
+    <button class="button" id="snackbarAction" type="button" hidden></button>
+    <button class="icon-button" id="snackbarClose" type="button" aria-label="إغلاق التنبيه"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+</body>
+</html>

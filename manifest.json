@@ -1,0 +1,19 @@
+{
+"background_color": "#f7f8f2",
+"description": "مكتبة المسائل والنصوص الفقهية، متاحة للقراءة دون اتصال بعد اكتمال التحميل الأول.",
+"dir": "rtl",
+"display": "standalone",
+"icons": [
+{"purpose": "any", "sizes": "192x192", "src": "icon-192.png", "type": "image/png"},
+{"purpose": "any", "sizes": "512x512", "src": "icon-512.png", "type": "image/png"}
+],
+"id": "/alsayed/",
+"lang": "ar",
+"name": "منهج النور",
+"prefer_related_applications": false,
+"retrieved_at": {"user_local": "2026-12-20T15:34:58.631+03:00", "user_timezone": "Asia/Baghdad", "utc": "2026-12-20T12:34:58.631Z"},
+"scope": "./",
+"short_name": "منهج النور",
+"start_url": "./",
+"theme_color": "#f7f8f2"
+}
